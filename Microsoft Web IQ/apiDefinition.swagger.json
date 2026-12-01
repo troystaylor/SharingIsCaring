@@ -1,0 +1,1086 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "Microsoft Web IQ",
+        "description": "Search the web, news, images, videos and places, browse pages, and retrieve cited evidence with Microsoft Web IQ.",
+        "version": "1.0.0",
+        "contact": {
+            "name": "Troy Taylor",
+            "email": "troy@troystaylor.com"
+        }
+    },
+    "host": "api.microsoft.ai",
+    "basePath": "/",
+    "schemes": [
+        "https"
+    ],
+    "consumes": [
+        "application/json"
+    ],
+    "produces": [
+        "application/json"
+    ],
+    "paths": {
+        "/v3/auto": {
+            "post": {
+                "operationId": "AutoSearch",
+                "summary": "Get cited evidence",
+                "description": "Retrieve cited evidence from sources selected by Web IQ.",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/AutoRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Evidence and citations",
+                        "schema": {
+                            "$ref": "#/definitions/AutoResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v3/search/web": {
+            "post": {
+                "operationId": "SearchWeb",
+                "summary": "Search the web",
+                "description": "Search web pages and retrieve relevant content.",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/WebRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Web results",
+                        "schema": {
+                            "$ref": "#/definitions/WebResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v3/search/news": {
+            "post": {
+                "operationId": "SearchNews",
+                "summary": "Search news",
+                "description": "Search news articles and retrieve relevant content.",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/NewsRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "News results",
+                        "schema": {
+                            "$ref": "#/definitions/NewsResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v3/search/images": {
+            "post": {
+                "operationId": "SearchImages",
+                "summary": "Search images",
+                "description": "Find web images and their source information.",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ImageRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Image results",
+                        "schema": {
+                            "$ref": "#/definitions/ImageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v3/search/videos": {
+            "post": {
+                "operationId": "SearchVideos",
+                "summary": "Search videos",
+                "description": "Find videos and their source information.",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/VideoRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Video results",
+                        "schema": {
+                            "$ref": "#/definitions/VideoResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v3/search/places": {
+            "post": {
+                "operationId": "SearchPlaces",
+                "summary": "Search places",
+                "description": "Find places, addresses, opening hours, reviews, and photos.",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/PlaceRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Place results",
+                        "schema": {
+                            "$ref": "#/definitions/PlaceResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v3/browse": {
+            "post": {
+                "operationId": "BrowsePage",
+                "summary": "Browse a page",
+                "description": "Retrieve content from a web page, optionally using live crawl.",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/BrowseRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Page content",
+                        "schema": {
+                            "$ref": "#/definitions/BrowseResponse"
+                        }
+                    },
+                    "202": {
+                        "description": "Crawl pending",
+                        "schema": {
+                            "$ref": "#/definitions/BrowseResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v3/mcp": {
+            "post": {
+                "operationId": "InvokeMCP",
+                "summary": "Invoke Microsoft Web IQ MCP",
+                "description": "Pass Model Context Protocol requests to the Microsoft Web IQ MCP server.",
+                "x-ms-agentic-protocol": "mcp-streamable-1.0",
+                "responses": {
+                    "200": {
+                        "description": "MCP response"
+                    },
+                    "202": {
+                        "description": "Notification accepted"
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "AutoRequest": {
+            "type": "object",
+            "required": [
+                "query"
+            ],
+            "properties": {
+                "query": {
+                    "type": "string",
+                    "description": "Search query, up to 1000 characters."
+                },
+                "language": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "location": {
+                    "type": "string",
+                    "description": "Geographic context as lat:<latitude>;long:<longitude>."
+                },
+                "mode": {
+                    "type": "string",
+                    "enum": [
+                        "lite",
+                        "advanced"
+                    ]
+                },
+                "maxResponseLength": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "maxCitations": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "responseFilter": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "enum": [
+                            "web",
+                            "news",
+                            "timezone",
+                            "weather",
+                            "images",
+                            "videos"
+                        ]
+                    }
+                },
+                "includeSites": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "excludeSites": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "scopeName": {
+                    "type": "string"
+                },
+                "failOnMissingScope": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "WebRequest": {
+            "type": "object",
+            "required": [
+                "query"
+            ],
+            "properties": {
+                "query": {
+                    "type": "string"
+                },
+                "maxResults": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "language": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "location": {
+                    "type": "string"
+                },
+                "freshness": {
+                    "type": "string"
+                },
+                "contentFormat": {
+                    "type": "string",
+                    "enum": [
+                        "passage",
+                        "text",
+                        "html",
+                        "markdown"
+                    ]
+                },
+                "maxLength": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "safeSearch": {
+                    "type": "string",
+                    "enum": [
+                        "strict",
+                        "off"
+                    ]
+                },
+                "includeSites": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "excludeSites": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "scopeName": {
+                    "type": "string"
+                },
+                "failOnMissingScope": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "NewsRequest": {
+            "type": "object",
+            "required": [
+                "query"
+            ],
+            "properties": {
+                "query": {
+                    "type": "string"
+                },
+                "maxResults": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "language": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "location": {
+                    "type": "string"
+                },
+                "freshness": {
+                    "type": "string"
+                },
+                "contentFormat": {
+                    "type": "string",
+                    "enum": [
+                        "passage",
+                        "text",
+                        "html",
+                        "markdown"
+                    ]
+                },
+                "maxLength": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "scopeName": {
+                    "type": "string"
+                },
+                "failOnMissingScope": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "ImageRequest": {
+            "type": "object",
+            "required": [
+                "query"
+            ],
+            "properties": {
+                "query": {
+                    "type": "string"
+                },
+                "maxResults": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "language": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "aspectRatio": {
+                    "type": "string",
+                    "enum": [
+                        "square",
+                        "wide",
+                        "tall"
+                    ]
+                },
+                "color": {
+                    "type": "string",
+                    "enum": [
+                        "colorOnly",
+                        "monochrome"
+                    ]
+                },
+                "safeSearch": {
+                    "type": "string",
+                    "enum": [
+                        "strict",
+                        "off"
+                    ]
+                },
+                "imageSize": {
+                    "type": "string",
+                    "enum": [
+                        "small",
+                        "medium",
+                        "large",
+                        "extraLarge"
+                    ]
+                },
+                "watermarkFree": {
+                    "type": "boolean"
+                },
+                "minHeight": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "maxHeight": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "minWidth": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "maxWidth": {
+                    "type": "integer",
+                    "format": "int32"
+                }
+            }
+        },
+        "VideoRequest": {
+            "type": "object",
+            "required": [
+                "query"
+            ],
+            "properties": {
+                "query": {
+                    "type": "string"
+                },
+                "maxResults": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "language": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "enablePlaylist": {
+                    "type": "boolean"
+                },
+                "freshness": {
+                    "type": "string"
+                },
+                "embeddable": {
+                    "type": "array",
+                    "items": {
+                        "type": "string",
+                        "enum": [
+                            "player"
+                        ]
+                    }
+                },
+                "resolution": {
+                    "type": "string",
+                    "enum": [
+                        "360p",
+                        "480p",
+                        "720p",
+                        "1080p"
+                    ]
+                },
+                "safeSearch": {
+                    "type": "string",
+                    "enum": [
+                        "strict",
+                        "off"
+                    ]
+                },
+                "duration": {
+                    "type": "string",
+                    "enum": [
+                        "short",
+                        "medium",
+                        "long"
+                    ]
+                }
+            }
+        },
+        "PlaceRequest": {
+            "type": "object",
+            "required": [
+                "query"
+            ],
+            "properties": {
+                "query": {
+                    "type": "string"
+                },
+                "maxResults": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "language": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "location": {
+                    "type": "string"
+                }
+            }
+        },
+        "BrowseRequest": {
+            "type": "object",
+            "required": [
+                "url"
+            ],
+            "properties": {
+                "url": {
+                    "type": "string",
+                    "description": "URL of the page to browse."
+                },
+                "query": {
+                    "type": "string",
+                    "description": "Required for passage content."
+                },
+                "maxLength": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "liveCrawl": {
+                    "type": "string",
+                    "enum": [
+                        "none",
+                        "fallback"
+                    ]
+                },
+                "includeWebLinks": {
+                    "type": "boolean"
+                },
+                "renderDynamicPages": {
+                    "type": "boolean"
+                },
+                "includeImageLinks": {
+                    "type": "boolean"
+                },
+                "language": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "contentFormat": {
+                    "type": "string",
+                    "enum": [
+                        "passage",
+                        "text",
+                        "html",
+                        "markdown"
+                    ]
+                }
+            }
+        },
+        "WebResult": {
+            "type": "object",
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                },
+                "domain": {
+                    "type": "string"
+                },
+                "content": {
+                    "type": "string"
+                },
+                "crawledAt": {
+                    "type": "string"
+                },
+                "lastUpdatedAt": {
+                    "type": "string"
+                },
+                "language": {
+                    "type": "string"
+                },
+                "isAdult": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "WebResponse": {
+            "type": "object",
+            "properties": {
+                "webResults": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/WebResult"
+                    }
+                },
+                "scopeApplied": {
+                    "type": "boolean"
+                },
+                "riskLevel": {
+                    "type": "string"
+                },
+                "traceId": {
+                    "type": "string"
+                }
+            }
+        },
+        "NewsResult": {
+            "type": "object",
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                },
+                "content": {
+                    "type": "string"
+                },
+                "source": {
+                    "type": "string"
+                },
+                "language": {
+                    "type": "string"
+                },
+                "crawledAt": {
+                    "type": "string"
+                },
+                "lastUpdatedAt": {
+                    "type": "string"
+                },
+                "isAdult": {
+                    "type": "boolean"
+                },
+                "thumbnail": {
+                    "$ref": "#/definitions/Thumbnail"
+                }
+            }
+        },
+        "Thumbnail": {
+            "type": "object",
+            "properties": {
+                "url": {
+                    "type": "string"
+                },
+                "width": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "height": {
+                    "type": "integer",
+                    "format": "int32"
+                }
+            }
+        },
+        "NewsResponse": {
+            "type": "object",
+            "properties": {
+                "newsResults": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/NewsResult"
+                    }
+                },
+                "scopeApplied": {
+                    "type": "boolean"
+                },
+                "traceId": {
+                    "type": "string"
+                }
+            }
+        },
+        "ImageResult": {
+            "type": "object",
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                },
+                "hostPageUrl": {
+                    "type": "string"
+                },
+                "caption": {
+                    "type": "string"
+                },
+                "thumbnailUrl": {
+                    "type": "string"
+                },
+                "width": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "height": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "isAdult": {
+                    "type": "boolean"
+                },
+                "lastUpdatedAt": {
+                    "type": "string"
+                }
+            }
+        },
+        "ImageResponse": {
+            "type": "object",
+            "properties": {
+                "imageResults": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/ImageResult"
+                    }
+                },
+                "traceId": {
+                    "type": "string"
+                }
+            }
+        },
+        "VideoMoment": {
+            "type": "object",
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "startTime": {
+                    "type": "string"
+                },
+                "endTime": {
+                    "type": "string"
+                },
+                "momentUrl": {
+                    "type": "string"
+                }
+            }
+        },
+        "VideoResult": {
+            "type": "object",
+            "properties": {
+                "title": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                },
+                "summary": {
+                    "type": "string"
+                },
+                "publishedBy": {
+                    "type": "string"
+                },
+                "viewCount": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "length": {
+                    "type": "string"
+                },
+                "embeddingUrl": {
+                    "type": "string"
+                },
+                "thumbnailUrl": {
+                    "type": "string"
+                },
+                "moments": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/VideoMoment"
+                    }
+                }
+            }
+        },
+        "VideoResponse": {
+            "type": "object",
+            "properties": {
+                "videoResults": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/VideoResult"
+                    }
+                },
+                "traceId": {
+                    "type": "string"
+                }
+            }
+        },
+        "PlaceLocation": {
+            "type": "object",
+            "properties": {
+                "addressLine": {
+                    "type": "string"
+                },
+                "city": {
+                    "type": "string"
+                },
+                "region": {
+                    "type": "string"
+                },
+                "country": {
+                    "type": "string"
+                },
+                "postalCode": {
+                    "type": "string"
+                },
+                "latitude": {
+                    "type": "number",
+                    "format": "double"
+                },
+                "longitude": {
+                    "type": "number",
+                    "format": "double"
+                }
+            }
+        },
+        "PlaceResult": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "category": {
+                    "type": "string"
+                },
+                "phone": {
+                    "type": "string"
+                },
+                "businessUrl": {
+                    "type": "string"
+                },
+                "location": {
+                    "$ref": "#/definitions/PlaceLocation"
+                },
+                "timeZone": {
+                    "type": "string"
+                },
+                "closureState": {
+                    "type": "string"
+                },
+                "openHours": { "$ref": "#/definitions/PlaceOpenHours" },
+                "descriptions": { "type": "array", "items": { "$ref": "#/definitions/PlaceDescription" } },
+                "passages": { "type": "array", "items": { "$ref": "#/definitions/PlacePassage" } },
+                "reviews": { "type": "array", "items": { "$ref": "#/definitions/PlaceReview" } },
+                "actions": { "type": "array", "items": { "$ref": "#/definitions/PlaceAction" } },
+                "socialProfiles": { "type": "array", "items": { "$ref": "#/definitions/PlaceSocialProfile" } },
+                "amenities": {
+                    "type": "array",
+                    "items": {
+                        "type": "string"
+                    }
+                },
+                "photos": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/PlacePhoto"
+                    }
+                }
+            }
+        },
+        "PlaceOpenHours": { "type": "object", "properties": { "standard": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } } }, "exceptions": { "type": "array", "items": { "$ref": "#/definitions/PlaceHoursException" } } } },
+        "PlaceHoursException": { "type": "object", "properties": { "date": { "type": "string" }, "closed": { "type": "boolean" }, "hours": { "type": "array", "items": { "type": "string" } } } },
+        "PlaceDescription": { "type": "object", "properties": { "text": { "type": "string" }, "providerName": { "type": "string" }, "providerLogo": { "type": "string" }, "providerUrl": { "type": "string" } } },
+        "PlacePassage": { "type": "object", "properties": { "url": { "type": "string" }, "content": { "type": "string" }, "crawledAt": { "type": "string" } } },
+        "PlaceReview": { "type": "object", "properties": { "ratingScore": { "type": "number", "format": "double" }, "ratingCount": { "type": "integer", "format": "int32" }, "providerName": { "type": "string" }, "providerLogo": { "type": "string" }, "providerUrl": { "type": "string" }, "reviewDetails": { "type": "array", "items": { "$ref": "#/definitions/PlaceReviewDetail" } } } },
+        "PlaceReviewDetail": { "type": "object", "properties": { "text": { "type": "string" }, "score": { "type": "number", "format": "double" } } },
+        "PlaceAction": { "type": "object", "properties": { "actionType": { "type": "string" }, "url": { "type": "string" }, "providerName": { "type": "string" }, "providerLogo": { "type": "string" }, "providerUrl": { "type": "string" } } },
+        "PlaceSocialProfile": { "type": "object", "properties": { "name": { "type": "string" }, "url": { "type": "string" }, "logo": { "type": "string" } } },
+        "PlacePhoto": {
+            "type": "object",
+            "properties": {
+                "url": {
+                    "type": "string"
+                },
+                "caption": {
+                    "type": "string"
+                },
+                "thumbnailUrl": {
+                    "type": "string"
+                },
+                "providerName": {
+                    "type": "string"
+                },
+                "providerUrl": {
+                    "type": "string"
+                }
+            }
+        },
+        "PlaceResponse": {
+            "type": "object",
+            "properties": {
+                "placeResults": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/PlaceResult"
+                    }
+                },
+                "traceId": {
+                    "type": "string"
+                }
+            }
+        },
+        "BrowseResponse": {
+            "type": "object",
+            "properties": {
+                "url": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "content": {
+                    "type": "string"
+                },
+                "lastUpdatedAt": {
+                    "type": "string"
+                },
+                "crawledAt": {
+                    "type": "string"
+                },
+                "traceId": {
+                    "type": "string"
+                },
+                "retryAfter": {
+                    "type": "string"
+                },
+                "isAdult": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "Citation": {
+            "type": "object",
+            "properties": {
+                "contentSource": {
+                    "type": "string"
+                },
+                "source": {
+                    "type": "string"
+                },
+                "title": {
+                    "type": "string"
+                },
+                "url": {
+                    "type": "string"
+                },
+                "hostPageUrl": {
+                    "type": "string"
+                },
+                "language": {
+                    "type": "string"
+                },
+                "lastUpdatedAt": {
+                    "type": "string"
+                },
+                "crawledAt": {
+                    "type": "string"
+                },
+                "isAdult": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "AutoResult": {
+            "type": "object",
+            "properties": {
+                "evidence": {
+                    "type": "object",
+                    "description": "Typed evidence; content is a string or an object depending on type.",
+                    "properties": {
+                        "type": {
+                            "type": "string"
+                        },
+                        "content": {
+                            "description": "Evidence content; its shape depends on the evidence type."
+                        }
+                    }
+                },
+                "citations": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Citation"
+                    }
+                }
+            }
+        },
+        "AutoResponse": {
+            "type": "object",
+            "properties": {
+                "results": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/AutoResult"
+                    }
+                },
+                "querySignals": {
+                    "type": "object",
+                    "properties": {
+                        "freshness": {
+                            "type": "boolean"
+                        }
+                    }
+                },
+                "scopeApplied": {
+                    "type": "boolean"
+                },
+                "traceId": {
+                    "type": "string"
+                }
+            }
+        }
+    },
+    "securityDefinitions": {
+        "api_key": {
+            "type": "apiKey",
+            "in": "header",
+            "name": "x-apikey"
+        }
+    },
+    "security": [
+        {
+            "api_key": []
+        }
+    ],
+    "x-ms-connector-metadata": [
+        {
+            "propertyName": "Website",
+            "propertyValue": "https://learn.microsoft.com/en-us/web-iq/overview"
+        }
+    ]
+}
