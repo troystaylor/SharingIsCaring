@@ -1,0 +1,36 @@
+{
+    "properties": {
+        "connectionParameters": {
+            "api_key": {
+                "type": "securestring",
+                "uiDefinition": {
+                    "displayName": "Upstream API Key",
+                    "description": "Credential used to authenticate to the upstream MCP server this connector proxies.",
+                    "tooltip": "Paste the token or key issued by the upstream MCP server. For a server that requires full OAuth instead of a static key, replace this connection parameter with an oauthSetting block — see readme.md.",
+                    "constraints": {
+                        "required": "true"
+                    }
+                }
+            }
+        },
+        "policyTemplateInstances": [
+            {
+                "templateId": "setheader",
+                "title": "Set upstream Authorization header",
+                "parameters": {
+                    "x-header-name": "Authorization",
+                    "x-header-value": "Bearer @connectionParameters('api_key')"
+                }
+            }
+        ],
+        "iconBrandColor": "#0078d4",
+        "capabilities": [
+            "actions"
+        ],
+        "publisher": "Troy Taylor",
+        "scriptOperations": [
+            "InvokeMCP",
+            "ExampleTool"
+        ]
+    }
+}

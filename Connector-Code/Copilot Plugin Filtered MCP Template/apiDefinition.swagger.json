@@ -1,0 +1,94 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "Copilot Plugin Filtered MCP Template",
+        "description": "Proxies a curated subset of tools from an existing, unowned remote MCP server. Exposes each allowed tool as its own typed Power Automate/Power Apps operation (for Cowork, which invokes connectors by REST operation Id) and as a filtered InvokeMCP JSON-RPC endpoint (for Copilot Studio and any other MCP client).",
+        "version": "1.0.0",
+        "contact": {
+            "name": "Troy Taylor",
+            "email": "troy@troystaylor.com"
+        }
+    },
+    "host": "your-upstream-mcp-host.com",
+    "basePath": "/",
+    "schemes": [
+        "https"
+    ],
+    "consumes": [
+        "application/json"
+    ],
+    "produces": [
+        "application/json"
+    ],
+    "paths": {
+        "/mcp": {
+            "post": {
+                "operationId": "InvokeMCP",
+                "summary": "Invoke Filtered MCP Proxy MCP",
+                "description": "Model Context Protocol endpoint. Mirrors the upstream server's tools/list and tools/call, but only for tools in the AllowedTools allowlist in script.csx. Set this path to match the upstream MCP server's real JSON-RPC endpoint path.",
+                "x-ms-agentic-protocol": "mcp-streamable-1.0",
+                "responses": {
+                    "200": {
+                        "description": "MCP JSON-RPC 2.0 response"
+                    }
+                }
+            }
+        },
+        "/connector-tools/example-tool": {
+            "post": {
+                "operationId": "ExampleTool",
+                "summary": "Example Tool",
+                "description": "EXAMPLE — replace with a real allowed tool. The path is synthetic (never sent upstream); script.csx always redirects allowed-tool calls to the real upstream endpoint. Use generate-tool-wrappers.prompt.md to generate one of these blocks per tool you choose to allow, mirroring the upstream tool's actual inputSchema.",
+                "x-ms-visibility": "important",
+                "parameters": [
+                    {
+                        "name": "body",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "description": "Mirrors the upstream tool's inputSchema.",
+                            "properties": {
+                                "query": {
+                                    "type": "string",
+                                    "description": "EXAMPLE parameter — replace with the upstream tool's real parameters.",
+                                    "x-ms-summary": "Query"
+                                }
+                            },
+                            "required": [
+                                "query"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Result from the upstream tool, passed through unchanged.",
+                        "schema": {
+                            "type": "object"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {},
+    "parameters": {},
+    "responses": {},
+    "securityDefinitions": {},
+    "security": [],
+    "x-ms-connector-metadata": [
+        {
+            "propertyName": "Website",
+            "propertyValue": "https://modelcontextprotocol.io"
+        },
+        {
+            "propertyName": "Privacy policy",
+            "propertyValue": "https://your-upstream-mcp-host.com/privacy"
+        },
+        {
+            "propertyName": "Categories",
+            "propertyValue": "AI;Productivity"
+        }
+    ]
+}
