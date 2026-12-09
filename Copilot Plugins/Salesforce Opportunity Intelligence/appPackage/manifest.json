@@ -1,0 +1,62 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "version": "1.0.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "Troy Taylor",
+    "websiteUrl": "https://troystaylor.com",
+    "privacyUrl": "https://troystaylor.com/privacy",
+    "termsOfUseUrl": "https://troystaylor.com/terms"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Salesforce Opportunity Intelligence${{APP_NAME_SUFFIX}}",
+    "full": "Salesforce Opportunity Intelligence (SPICED, pipeline risk)"
+  },
+  "description": {
+    "short": "Opportunity intelligence, SPICED qualification and pipeline risk from Salesforce.",
+    "full": "Connects Microsoft Copilot to the Salesforce hosted SObject Reads MCP server for opportunity analysis. Skills cover a deep read of one opportunity, a SPICED qualification assessment (Situation, Pain, Impact, Critical Event, Decision) that combines Salesforce data with meeting and email evidence from Microsoft 365, pipeline risk analysis, and an account-level opportunity brief. Read-only: no Salesforce records are created, changed or deleted. Every call runs as you, so Salesforce permissions and sharing rules apply."
+  },
+  "accentColor": "#0070D2",
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ],
+  "validDomains": [
+    "api.salesforce.com"
+  ],
+  "agentConnectors": [
+    {
+      "id": "salesforce-opportunity-intelligence",
+      "displayName": "Salesforce SObject Reads",
+      "description": "Read-only access to Salesforce records through the hosted SObject Reads MCP server: schema, SOQL queries, cross-object search and related records.",
+      "toolSource": {
+        "remoteMcpServer": {
+          "mcpServerUrl": "https://api.salesforce.com/platform/mcp/v1/platform/sobject-reads",
+          "authorization": {
+            "type": "OAuthPluginVault",
+            "referenceId": "${{SALESFORCE_OAUTH_REFERENCE_ID}}"
+          }
+        }
+      }
+    }
+  ],
+  "agentSkills": [
+    {
+      "folder": "skills/opportunity-intelligence"
+    },
+    {
+      "folder": "skills/spiced-qualification"
+    },
+    {
+      "folder": "skills/pipeline-risk-analysis"
+    },
+    {
+      "folder": "skills/account-opportunity-brief"
+    }
+  ]
+}
