@@ -21,7 +21,12 @@ Microsoft Copilot plugin for the [Gainsight CS MCP server](https://support.gains
 | `csm-daily-plan` | Prioritized plan for today or this week: overdue and due CTAs, renewals to watch | Get Portfolio Filters, Fetch CTA List, Run Query, Ask Scorecard | No |
 | `engagement-gap-scan` | Accounts with no logged customer contact in a set number of days, ranked by renewal, ARR and health | Get Portfolio Filters, Run Query, Fetch Timeline Activity List, Ask Scorecard | No |
 | `meeting-followup` | Turn meeting notes into one approved batch of Timeline, CTA and Success Plan updates | Fetch CTA List, Fetch Success Plan List, Fetch Timeline Activity List, Create Timeline Activity, Manage Cockpit Actions, Manage Success Plan Actions | After confirmation |
-| `ebr-preparation` | Data and storyline for an executive or quarterly business review | Ask Scorecard, Fetch Success Plan List, Fetch Timeline Activity List, Fetch CTA List, Fetch Customer Contacts, Run Query, Ask Staircase | No |
+| `qbr-preparation` | Health, milestones, risks and activity aggregated into the data and storyline for a quarterly or executive business review | Ask Scorecard, Fetch Success Plan List, Fetch Timeline Activity List, Fetch CTA List, Fetch Customer Contacts, Run Query, Ask Staircase | No |
+| `customer-health-analysis` | Score, measures, trend and what is driving a change | Ask Scorecard, Fetch CTA List, Fetch Timeline Activity List | No |
+| `success-plan-review` | Objectives, owners, due dates and progress of Success Plans, with late and stalled items flagged | Fetch Success Plan List, Get Object Metadata | No |
+| `customer-risk-assessment` | Risks on an account or portfolio, each with its evidence | Fetch CTA List, Ask Scorecard, Fetch Timeline Activity List, Run Query, Ask Staircase | No |
+| `customer-executive-brief` | A two-minute brief for a leader | Ask Scorecard, Fetch Success Plan List, Fetch CTA List, Fetch Timeline Activity List, Run Query | No |
+| `gainsight-approved-update` | Entry point for any write: classify, preview, approve, write once and verify | Manage Cockpit Actions, Manage Success Plan Actions, Create Timeline Activity, Update Timeline Activity | After confirmation |
 | `account-handoff` | Transition summary when a new CSM takes over an account | Run Query, Ask Scorecard, Fetch CTA List, Fetch Success Plan List, Fetch Timeline Activity List, Fetch Customer Contacts, Ask Staircase | No |
 | `staircase-insights` | Sentiment and risk themes from Staircase AI next to health and activity | Ask Staircase, Ask Scorecard, Fetch Timeline Activity List | No |
 
@@ -89,6 +94,11 @@ After you sign in to the connector, try:
 - "Which of my accounts haven't had a meeting in 45 days?"
 - "Here are my notes from the Acme call. Log it and set up the follow-ups."
 - "Help me prepare the QBR for Acme."
+- "Why did Acme's health score drop?"
+- "What are the risks on TechCorp?"
+- "How are the Success Plans on Acme tracking?"
+- "Give me a two-minute executive brief on Acme."
+- "Update the due date on the Acme renewal CTA, and show me the change first."
 - "Write a handoff for Acme, I'm handing it to Sam."
 - "What's the Staircase sentiment for TechCorp?"
 - "Which CTAs are due this week?"
@@ -114,5 +124,6 @@ After you sign in to the connector, try:
 
 - The Gainsight MCP server documents setup for ChatGPT, Claude and Copilot Studio. Sign-in through the Teams Developer Portal token store uses the same OAuth endpoints but isn't covered in Gainsight's documentation.
 - The server lists tools by their Gainsight names, so the skills refer to tools by those names and by what they do.
+- Objects, fields, scorecard measures and Success Plan milestones depend on how your Gainsight is configured and which objects your admin leaves active. The skills read field names from Get Object Metadata instead of assuming them, and say so when something isn't exposed. Try each skill against your tenant before you roll it out.
 - Each Gainsight tenant has its own URL. The plugin connects to one tenant per provisioned copy.
 - Replace the placeholder icons in `appPackage/color.png` (192x192) and `outline.png` (32x32) before you publish.
