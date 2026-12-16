@@ -40,13 +40,11 @@ Deploy with the Power Platform Connectors CLI (`paconn`) to offer both OAuth and
 
 2. If you will use OAuth, open `apiProperties.json` and replace `[YOUR_CLIENT_ID]` with the client ID of your HubSpot app. Leave it as it is if you will only use access tokens.
 
-3. Minify the API definition. The formatted file is about 1.5 million characters, and Power Platform accepts at most 1,000,000 characters in a connector definition. This step needs PowerShell 7:
+3. Use the minified API definition. The formatted `apiDefinition.swagger.json` is about 1.5 million characters, and Power Platform accepts at most 1,000,000 characters in a connector definition, so this folder includes `apiDefinition.min.json`, the same definition without whitespace. If you change `apiDefinition.swagger.json`, regenerate the minified file with PowerShell 7:
 
    ```powershell
    Get-Content apiDefinition.swagger.json -Raw | ConvertFrom-Json -Depth 100 | ConvertTo-Json -Depth 100 -Compress | Set-Content apiDefinition.min.json -Encoding utf8NoBOM
    ```
-
-   Run it again whenever you change `apiDefinition.swagger.json`.
 
 4. Create the connector from this folder:
 
@@ -78,7 +76,7 @@ If you only want OAuth, you can deploy with the Power Platform CLI (`pac`) inste
 
 2. In `apiProperties.oauth.json`, replace `[YOUR_CLIENT_ID]` with the client ID of your HubSpot app.
 
-3. Minify the API definition as described in [Deploy the connector](#deploy-the-connector), which creates `apiDefinition.min.json`. `pac` also rejects a definition over 1,000,000 characters.
+3. Use the minified API definition, `apiDefinition.min.json`, as described in [Deploy the connector](#deploy-the-connector). `pac` also rejects a definition over 1,000,000 characters.
 
 4. Sign in and create the connector:
 
